@@ -34,6 +34,12 @@ provides:
     - id: story.page_vectorise
       type: route
       path: /api/story/page-vectorise
+    - id: github.webhook
+      type: route
+      path: /api/github/webhook
+    - id: entries.ingest
+      type: route
+      path: /api/entries/ingest
     - id: story.handle
       type: route
       path: /api/story/{handle}
@@ -110,6 +116,12 @@ requires:
       type: env
       key: TRANSCRIBE_SERVICE_URL
       source: user
+    # One secret per source other than Telegram: "github=<secret>" for POST /api/github/webhook.
+    - id: entries.external_tokens
+      type: env
+      key: EXTERNAL_ENTRY_TOKENS
+      source: user
+      optional: true
 
 dependsOn:
   - docs
