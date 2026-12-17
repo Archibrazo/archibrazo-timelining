@@ -1,4 +1,4 @@
-import { initDriver } from '@/lib/db/neo4j';
+import { initDriver, neo4jDatabase } from '@/lib/db/neo4j';
 import { logger } from '@/lib/logger';
 import { dispatchInternalRoute } from '@/lib/internal-dispatch';
 import { runIngest } from '@/services/ingest';
@@ -42,7 +42,7 @@ export async function runIngestRetry(options: {
 
 async function pickStalePendingVoiceIds(limit: number): Promise<string[]> {
   const driver = await initDriver();
-  const session = driver.session({ database: 'neo4j' });
+  const session = driver.session({ database: neo4jDatabase() });
   const cutoff = new Date(Date.now() - STALE_PENDING_MS).toISOString();
 
   try {
@@ -69,7 +69,7 @@ async function pickPendingResolveEntryIds(limit: number): Promise<
   Array<{ entryId: string; topic: string | null }>
 > {
   const driver = await initDriver();
-  const session = driver.session({ database: 'neo4j' });
+  const session = driver.session({ database: neo4jDatabase() });
 
   try {
     const result = await session.run(

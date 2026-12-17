@@ -1,4 +1,4 @@
-import { initDriver } from '@/lib/db/neo4j';
+import { initDriver, neo4jDatabase } from '@/lib/db/neo4j';
 import type { PageSnapshotEntry } from '@/lib/db/models/page';
 import {
   isPageVectorisePending,
@@ -84,7 +84,7 @@ function toDateTime(value: unknown): DateTime | null {
 
 export async function fetchDocsPagesNeo4jState(): Promise<Map<string, DocsPageNeo4jState>> {
   const driver = await initDriver();
-  const session = driver.session({ database: 'neo4j' });
+  const session = driver.session({ database: neo4jDatabase() });
 
   try {
     const result = await session.run(

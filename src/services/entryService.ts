@@ -1,4 +1,4 @@
-import { getDriver, initDriver } from '../lib/db/neo4j';
+import { getDriver, initDriver, neo4jDatabase } from '../lib/db/neo4j';
 import neo4j, { type QueryResult, type Transaction } from 'neo4j-driver';
 import { logger } from '../lib/logger';
 import { 
@@ -40,7 +40,7 @@ export function logNodeCreation(input: FullEntryInputData): ExpectedEntryMap {
 
 export async function createEntry(input: FullEntryInputData): Promise<string> {
   const driver = await initDriver();
-  const session = driver.session({ database: 'neo4j' })
+  const session = driver.session({ database: neo4jDatabase() })
 
   logger.debug(input)
 

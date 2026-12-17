@@ -1,4 +1,4 @@
-import { isNeo4jAvailable, initDriver } from '@/lib/db/neo4j';
+import { isNeo4jAvailable, initDriver, neo4jDatabase } from '@/lib/db/neo4j';
 import type { DocsIngestResult, DocsIngestStats, PageSnapshotEntry } from '@/lib/db/models/page';
 import { logger } from '@/lib/logger';
 import { fetchDocsSnapshot } from './client';
@@ -122,7 +122,7 @@ export async function runDocsIngest(options: RunDocsIngestOptions = {}): Promise
     const batchSize = parseBatchSize(options.batchSize);
 
     const driver = await initDriver();
-    const session = driver.session({ database: 'neo4j' });
+    const session = driver.session({ database: neo4jDatabase() });
 
     try {
       const existingChecksums = await getDocsPageChecksums(

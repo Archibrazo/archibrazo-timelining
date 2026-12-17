@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { initDriver, isNeo4jAvailable } from '@/lib/db/neo4j';
+import { initDriver, isNeo4jAvailable, neo4jDatabase } from '@/lib/db/neo4j';
 import { logger } from '@/lib/logger';
 import { getCorsHeaders } from '@/lib/utils';
 
@@ -31,7 +31,7 @@ export async function GET(_req: NextRequest) {
   }
 
   const driver = await initDriver();
-  const session = driver.session({ database: 'neo4j' });
+  const session = driver.session({ database: neo4jDatabase() });
 
   logger.info('Initializing full graph stream for visualization');
 

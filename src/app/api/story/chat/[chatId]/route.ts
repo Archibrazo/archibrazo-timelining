@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { initDriver } from '@/lib/db/neo4j';
+import { initDriver, neo4jDatabase } from '@/lib/db/neo4j';
 import { logger } from '@/lib/logger';
 import { FullEntryData } from '@/lib/db/models/entry';
 
@@ -10,7 +10,7 @@ export async function GET(req: NextRequest, {
 }) {
   const { chatId } = await params
   const driver = await initDriver();
-  const session = driver.session({ database: 'neo4j' });
+  const session = driver.session({ database: neo4jDatabase() });
 
   logger.info(`Fetching full node data for chat ID: ${chatId}`);
 
