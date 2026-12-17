@@ -1,4 +1,4 @@
-import { initDriver } from '@/lib/db/neo4j';
+import { initDriver, neo4jDatabase } from '@/lib/db/neo4j';
 import neo4j from 'neo4j-driver';
 import { mapVoiceNode } from '@/lib/db/mappers';
 import type {
@@ -14,7 +14,7 @@ export async function pickVoiceIdsByStatus(
   limit: number
 ): Promise<string[]> {
   const driver = await initDriver();
-  const session = driver.session({ database: 'neo4j' });
+  const session = driver.session({ database: neo4jDatabase() });
 
   try {
     const result = await session.run(
@@ -35,7 +35,7 @@ export async function pickVoiceIdsByStatus(
 
 export async function loadVoiceById(voiceId: string): Promise<VoiceNode | null> {
   const driver = await initDriver();
-  const session = driver.session({ database: 'neo4j' });
+  const session = driver.session({ database: neo4jDatabase() });
 
   try {
     const result = await session.run(
@@ -51,7 +51,7 @@ export async function loadVoiceById(voiceId: string): Promise<VoiceNode | null> 
 
 export async function markDeferredLong(voiceId: string): Promise<void> {
   const driver = await initDriver();
-  const session = driver.session({ database: 'neo4j' });
+  const session = driver.session({ database: neo4jDatabase() });
 
   try {
     await session.run(
@@ -72,7 +72,7 @@ export async function loadEntryTopicForVoice(
   voiceId: string
 ): Promise<{ entryId: string; topic: string | null } | null> {
   const driver = await initDriver();
-  const session = driver.session({ database: 'neo4j' });
+  const session = driver.session({ database: neo4jDatabase() });
 
   try {
     const result = await session.run(
@@ -98,7 +98,7 @@ export async function loadEntryTopicForVoice(
 
 export async function markTranscribed(voiceId: string, transcription: string): Promise<void> {
   const driver = await initDriver();
-  const session = driver.session({ database: 'neo4j' });
+  const session = driver.session({ database: neo4jDatabase() });
 
   try {
     await session.run(
@@ -124,7 +124,7 @@ export async function markVectorised(
   const embeddings = chunkInputs.map((c) => c.embedding);
 
   const driver = await initDriver();
-  const session = driver.session({ database: 'neo4j' });
+  const session = driver.session({ database: neo4jDatabase() });
 
   try {
     await session.writeTransaction(async (tx) => {
@@ -158,7 +158,7 @@ export async function recordStageFailure(
   stage: VoiceFailedStage
 ): Promise<void> {
   const driver = await initDriver();
-  const session = driver.session({ database: 'neo4j' });
+  const session = driver.session({ database: neo4jDatabase() });
 
   try {
     await session.run(
@@ -177,7 +177,7 @@ export async function recordStageFailure(
 
 export async function countOutstanding(): Promise<number> {
   const driver = await initDriver();
-  const session = driver.session({ database: 'neo4j' });
+  const session = driver.session({ database: neo4jDatabase() });
 
   try {
     const result = await session.run(
@@ -195,7 +195,7 @@ export async function countOutstanding(): Promise<number> {
 
 export async function countPipelineByStatus(): Promise<VoicePipelineCounts> {
   const driver = await initDriver();
-  const session = driver.session({ database: 'neo4j' });
+  const session = driver.session({ database: neo4jDatabase() });
 
   try {
     const result = await session.run(

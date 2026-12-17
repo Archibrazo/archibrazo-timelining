@@ -1,4 +1,4 @@
-import { initDriver } from '@/lib/db/neo4j';
+import { initDriver, neo4jDatabase } from '@/lib/db/neo4j';
 import neo4j from 'neo4j-driver';
 import { PAGE_NEEDS_VECTORISATION_PREDICATE } from './pending';
 import type { PageChunkInput, PageVectoriseSkipReason } from './types';
@@ -7,7 +7,7 @@ const DOCS_SOURCE = 'docs';
 
 export async function pickPagesNeedingVectorisation(limit: number): Promise<string[]> {
   const driver = await initDriver();
-  const session = driver.session({ database: 'neo4j' });
+  const session = driver.session({ database: neo4jDatabase() });
 
   try {
     const result = await session.run(
@@ -28,7 +28,7 @@ export async function pickPagesNeedingVectorisation(limit: number): Promise<stri
 
 export async function countPagesNeedingVectorisation(): Promise<number> {
   const driver = await initDriver();
-  const session = driver.session({ database: 'neo4j' });
+  const session = driver.session({ database: neo4jDatabase() });
 
   try {
     const result = await session.run(
@@ -50,7 +50,7 @@ export async function markPageVectoriseSkipped(
   reason: PageVectoriseSkipReason
 ): Promise<void> {
   const driver = await initDriver();
-  const session = driver.session({ database: 'neo4j' });
+  const session = driver.session({ database: neo4jDatabase() });
 
   try {
     await session.run(
@@ -70,7 +70,7 @@ export async function markPageVectoriseSkipped(
 export async function upsertPageChunks(slug: string, chunks: PageChunkInput[]): Promise<void> {
   const chunkIds = chunks.map((c) => c.id);
   const driver = await initDriver();
-  const session = driver.session({ database: 'neo4j' });
+  const session = driver.session({ database: neo4jDatabase() });
 
   try {
     await session.writeTransaction(async (tx) => {
@@ -115,7 +115,7 @@ export async function upsertPageChunks(slug: string, chunks: PageChunkInput[]): 
 
 export async function markPageVectorised(slug: string): Promise<void> {
   const driver = await initDriver();
-  const session = driver.session({ database: 'neo4j' });
+  const session = driver.session({ database: neo4jDatabase() });
 
   try {
     await session.run(

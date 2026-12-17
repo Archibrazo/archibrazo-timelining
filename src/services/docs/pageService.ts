@@ -1,4 +1,4 @@
-import { initDriver } from '@/lib/db/neo4j';
+import { initDriver, neo4jDatabase } from '@/lib/db/neo4j';
 import { logger } from '@/lib/logger';
 import type {
   CommitHistoryEntry,
@@ -13,7 +13,7 @@ const DOCS_SOURCE = 'docs';
 
 export async function getDocsPageChecksum(slug: string): Promise<string | null> {
   const driver = await initDriver();
-  const session = driver.session({ database: 'neo4j' });
+  const session = driver.session({ database: neo4jDatabase() });
 
   try {
     const result = await session.run(
@@ -44,7 +44,7 @@ export async function getDocsPageChecksums(
     return checksums;
   }
 
-  const session = existingSession ?? (await initDriver()).session({ database: 'neo4j' });
+  const session = existingSession ?? (await initDriver()).session({ database: neo4jDatabase() });
 
   try {
     const result = await session.run(
@@ -135,7 +135,7 @@ async function upsertDocsUnresolvedAuthorsInTx(
 
 /** Upsert page metadata, commits, and authors in one transaction. */
 export async function syncDocsPageFromSnapshot(entry: PageSnapshotEntry): Promise<void> {
-  const session = (await initDriver()).session({ database: 'neo4j' });
+  const session = (await initDriver()).session({ database: neo4jDatabase() });
 
   try {
     await session.writeTransaction(async (tx) => {
@@ -179,7 +179,7 @@ export async function syncDocsPagesFromSnapshotBatch(
 
 export async function writeDocsIngestRun(stats: DocsIngestStats, existingSession?: Session): Promise<string> {
   const id = crypto.randomUUID();
-  const session = existingSession ?? (await initDriver()).session({ database: 'neo4j' });
+  const session = existingSession ?? (await initDriver()).session({ database: neo4jDatabase() });
 
   try {
     await session.run(
@@ -213,7 +213,7 @@ export async function recordDocsPageView({
   timestamp,
 }: DocsPageViewEvent): Promise<boolean> {
   const driver = await initDriver();
-  const session = driver.session({ database: 'neo4j' });
+  const session = driver.session({ database: neo4jDatabase() });
 
   try {
     const result = await session.run(

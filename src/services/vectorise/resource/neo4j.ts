@@ -1,4 +1,4 @@
-import { initDriver } from '@/lib/db/neo4j';
+import { initDriver, neo4jDatabase } from '@/lib/db/neo4j';
 import neo4j from 'neo4j-driver';
 import type {
   ResourceFailedStage,
@@ -28,7 +28,7 @@ export async function pickResourceIdsByStatus(
   limit: number
 ): Promise<string[]> {
   const driver = await initDriver();
-  const session = driver.session({ database: 'neo4j' });
+  const session = driver.session({ database: neo4jDatabase() });
 
   try {
     const result = await session.run(
@@ -50,7 +50,7 @@ export async function pickResourceIdsByStatus(
 
 export async function loadResourceById(resourceId: string): Promise<ResourceNode | null> {
   const driver = await initDriver();
-  const session = driver.session({ database: 'neo4j' });
+  const session = driver.session({ database: neo4jDatabase() });
 
   try {
     const result = await session.run(`MATCH (r:Resource {id: $resourceId}) RETURN r`, {
@@ -68,7 +68,7 @@ export async function markResourceTranscribed(
   transcription: string
 ): Promise<boolean> {
   const driver = await initDriver();
-  const session = driver.session({ database: 'neo4j' });
+  const session = driver.session({ database: neo4jDatabase() });
 
   try {
     const result = await session.run(
@@ -91,7 +91,7 @@ export async function markResourceTranscribed(
 
 export async function countAwaitingTranscribe(): Promise<number> {
   const driver = await initDriver();
-  const session = driver.session({ database: 'neo4j' });
+  const session = driver.session({ database: neo4jDatabase() });
 
   try {
     const result = await session.run(
@@ -110,7 +110,7 @@ export async function countAwaitingTranscribe(): Promise<number> {
 
 export async function loadPendingResourceIdForEntry(entryId: string): Promise<string | null> {
   const driver = await initDriver();
-  const session = driver.session({ database: 'neo4j' });
+  const session = driver.session({ database: neo4jDatabase() });
 
   try {
     const result = await session.run(
@@ -137,7 +137,7 @@ export async function loadPendingResourceIdForEntry(entryId: string): Promise<st
 
 export async function markChunked(resourceId: string, chunks: string[]): Promise<void> {
   const driver = await initDriver();
-  const session = driver.session({ database: 'neo4j' });
+  const session = driver.session({ database: neo4jDatabase() });
 
   try {
     await session.writeTransaction(async (tx) => {
@@ -172,7 +172,7 @@ export async function pickUnvectorisedChunks(
   limit: number
 ): Promise<ResourceUnvectorisedChunk[]> {
   const driver = await initDriver();
-  const session = driver.session({ database: 'neo4j' });
+  const session = driver.session({ database: neo4jDatabase() });
 
   try {
     const result = await session.run(
@@ -198,7 +198,7 @@ export async function pickUnvectorisedChunks(
 
 export async function countUnvectorisedChunks(resourceId: string): Promise<number> {
   const driver = await initDriver();
-  const session = driver.session({ database: 'neo4j' });
+  const session = driver.session({ database: neo4jDatabase() });
 
   try {
     const result = await session.run(
@@ -220,7 +220,7 @@ export async function markChunksVectorised(
   embeddings: number[][]
 ): Promise<void> {
   const driver = await initDriver();
-  const session = driver.session({ database: 'neo4j' });
+  const session = driver.session({ database: neo4jDatabase() });
 
   try {
     await session.writeTransaction(async (tx) => {
@@ -243,7 +243,7 @@ export async function markChunksVectorised(
 
 export async function markResourceVectorisedIfComplete(resourceId: string): Promise<boolean> {
   const driver = await initDriver();
-  const session = driver.session({ database: 'neo4j' });
+  const session = driver.session({ database: neo4jDatabase() });
 
   try {
     const result = await session.run(
@@ -271,7 +271,7 @@ export async function recordStageFailure(
   stage: ResourceFailedStage
 ): Promise<void> {
   const driver = await initDriver();
-  const session = driver.session({ database: 'neo4j' });
+  const session = driver.session({ database: neo4jDatabase() });
 
   try {
     await session.run(
@@ -290,7 +290,7 @@ export async function recordStageFailure(
 
 export async function countOutstanding(): Promise<number> {
   const driver = await initDriver();
-  const session = driver.session({ database: 'neo4j' });
+  const session = driver.session({ database: neo4jDatabase() });
 
   try {
     const result = await session.run(
@@ -309,7 +309,7 @@ export async function countOutstanding(): Promise<number> {
 
 export async function countPipelineByStatus(): Promise<ResourcePipelineCounts> {
   const driver = await initDriver();
-  const session = driver.session({ database: 'neo4j' });
+  const session = driver.session({ database: neo4jDatabase() });
 
   try {
     const result = await session.run(

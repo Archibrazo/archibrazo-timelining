@@ -1,5 +1,5 @@
 import type { Transaction } from 'neo4j-driver';
-import { getDriver } from '@/lib/db/neo4j';
+import { getDriver, neo4jDatabase } from '@/lib/db/neo4j';
 import { logger } from '@/lib/logger';
 import type { ExternalEntryEnvelope } from '@/services/external/envelope';
 
@@ -15,7 +15,7 @@ export interface ExternalEntryWrite {
  * The participant handle is prefixed with the source, so it never matches a Telegram handle.
  */
 export async function createExternalEntry(envelope: ExternalEntryEnvelope): Promise<ExternalEntryWrite> {
-  const session = getDriver().session({ database: 'neo4j' });
+  const session = getDriver().session({ database: neo4jDatabase() });
   try {
     const result = await session.writeTransaction((tx: Transaction) =>
       tx.run(

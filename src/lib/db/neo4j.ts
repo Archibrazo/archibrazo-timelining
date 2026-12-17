@@ -14,6 +14,14 @@ let _driver: Driver | null;
 let _neo4jAvailable: boolean | null = null; // Track Neo4j availability
 let _driverConnectivityVerified = false;
 
+/**
+ * The database to open sessions on. Aura Free instances created after late 2026
+ * name their database after the instance id, not 'neo4j'; set NEO4J_DATABASE then.
+ */
+export function neo4jDatabase(): string {
+  return process.env.NEO4J_DATABASE?.trim() || 'neo4j';
+}
+
 export function getDriver() {
   if (!_driver) {
     const { uri, user, password } = getNeo4jConfig();

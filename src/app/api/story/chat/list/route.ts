@@ -1,10 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { initDriver } from '@/lib/db/neo4j';
+import { initDriver, neo4jDatabase } from '@/lib/db/neo4j';
 import { logger } from '@/lib/logger';
 
 export async function GET(req: NextRequest) {
   const driver = await initDriver();
-  const session = driver.session({ database: 'neo4j' });
+  const session = driver.session({ database: neo4jDatabase() });
 
   logger.info('Fetching TelegramChat nodes');
 
